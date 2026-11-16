@@ -1,0 +1,1 @@
+기준: [소스 `76c63f9`](https://github.com/Jeon1691/clipsync/commit/76c63f9eeb376edb7259b9c9962c6eeb1a78c858) · 2026-11-16 · [위키 홈](Home) · [전체 소스](https://github.com/Jeon1691/clipsync). 위키는 별도 Git 저장소이며 제품 소스와 자동 동기화되지 않습니다.
