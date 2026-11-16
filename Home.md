@@ -1,31 +1,31 @@
-# ClipSync 기술 위키
+# ClipSync Technical Wiki
 
-ClipSync는 macOS·Linux·Windows 사이에서 텍스트, 이미지, 파일을 동기화하는 종단간 암호화 클립보드 도구입니다. 이 위키는 현재 Rust 구현의 구조와 동작을 처음 읽는 개발자를 위한 안내서입니다.
+ClipSync is an end-to-end encrypted clipboard tool that synchronizes text, images, and files across macOS, Linux, and Windows. This wiki introduces the structure and behavior of the current Rust implementation for developers exploring the project.
 
-## 읽는 순서
+## Reading guide
 
-| 문서 | 알 수 있는 내용 |
+| Page | What it covers |
 | --- | --- |
-| [아키텍처 개요](Architecture) | 클라이언트·공유 코어·릴레이의 역할과 실행 경계 |
-| [저장소 구조](Repository-Structure) | 12개 크레이트, 디렉터리, 기능별 코드 진입점 |
-| [페어링과 동기화](Pairing-and-Sync) | 코드 기반 페어링, 암호화 전송, 수신·재연결 흐름 |
-| [보안과 로컬 저장소](Security-and-Storage) | 신뢰 모델, 키와 토큰의 저장 위치, 현재 보장 범위 |
-| [개발과 테스트](Development-and-Testing) | 빌드, 테스트, 회귀 검증, 커버리지와 CI |
-| [릴레이 운영](Relay-Operations) | TLS 구성, 메모리 상태, 재시작과 관측 방법 |
+| [Architecture](Architecture) | Client, shared core, relay, and process boundaries |
+| [Repository structure](Repository-Structure) | The 12 crates, directories, and code entry points by feature |
+| [Pairing and sync](Pairing-and-Sync) | Code-based pairing, encrypted transfers, receiving, and reconnection |
+| [Security and storage](Security-and-Storage) | Trust model, key and token storage, and current guarantees |
+| [Development and testing](Development-and-Testing) | Builds, tests, regression checks, coverage, and CI |
+| [Relay operations](Relay-Operations) | TLS configuration, in-memory state, restarts, and observability |
 
-## 전체 흐름
+## End-to-end flow
 
-사용자가 두 기기를 페어링하면 각 클라이언트가 로컬에서 키를 보관합니다. 이후 클라이언트 코어가 클립보드 변경을 감지하고 내용을 암호화해 WebSocket 릴레이로 보냅니다. 상대 기기는 수신 내용을 검증·복호화한 뒤 자신의 클립보드나 inbox에 적용합니다. 릴레이에는 라우팅 메타데이터와 암호문이 보입니다.
+After two devices pair, each client stores its keys locally. The client core then detects clipboard changes, encrypts the content, and sends it through the WebSocket relay. The receiving device validates and decrypts the item before applying it to its clipboard or inbox. The relay can see routing metadata and ciphertext.
 
-CLI와 데스크톱은 같은 로컬 저장소 및 사용자 데몬을 사용합니다. 모바일은 이 저장소의 UniFFI 라이브러리를 통해 코어를 호출하며, Swift/Kotlin 앱과 기기별 클립보드 처리는 별도 저장소에 있습니다.
+The CLI and desktop app share local storage and the per-user daemon. Mobile apps call the core through this repository's UniFFI library; the Swift/Kotlin applications and their platform clipboard handling live in separate repositories.
 
-## 문서의 기준
+## Documentation baseline
 
-- 기준 소스: [master의 검토 커밋 `76c63f9`](https://github.com/Jeon1691/clipsync/commit/76c63f9eeb376edb7259b9c9962c6eeb1a78c858), 2026-11-16.
-- 크레이트 버전은 `0.2.0`, 최소 Rust 버전은 `1.95`입니다. 이 기준에는 v0.2.0 릴리스 이후 병합된 수정도 포함됩니다.
-- 상세 API·필드·오류는 저장소의 [인터페이스 명세](https://github.com/Jeon1691/clipsync/blob/76c63f9eeb376edb7259b9c9962c6eeb1a78c858/docs/interfaces.md)를 함께 읽어 주세요.
-- 기능을 바꿀 때는 관련 위키 설명·도식과 저장소의 `docs/` 문서를 함께 검토합니다. 위키는 별도 Git 저장소이며 자동 동기화되지 않습니다.
+- Reviewed source: [master commit `76c63f9`](https://github.com/Jeon1691/clipsync/commit/76c63f9eeb376edb7259b9c9962c6eeb1a78c858), dated 2026-11-16.
+- The workspace package version is `0.2.0`, with a minimum Rust version of `1.95`. This baseline includes changes merged after the v0.2.0 release.
+- For detailed APIs, fields, and errors, consult the repository's [interface reference](https://github.com/Jeon1691/clipsync/blob/76c63f9eeb376edb7259b9c9962c6eeb1a78c858/docs/interfaces.md).
+- When behavior changes, review the related wiki text and diagrams together with the repository's `docs/` files. The wiki is a separate Git repository and is not synchronized automatically.
 
-## 프로젝트 링크
+## Project links
 
-[소스 저장소](https://github.com/Jeon1691/clipsync) · [설치와 사용법](https://github.com/Jeon1691/clipsync/blob/76c63f9eeb376edb7259b9c9962c6eeb1a78c858/README.md) · [릴리스](https://github.com/Jeon1691/clipsync/releases) · [기여 안내](https://github.com/Jeon1691/clipsync/blob/76c63f9eeb376edb7259b9c9962c6eeb1a78c858/CONTRIBUTING.md) · [비공개 취약점 제보](https://github.com/Jeon1691/clipsync/blob/76c63f9eeb376edb7259b9c9962c6eeb1a78c858/SECURITY.md)
+[Source repository](https://github.com/Jeon1691/clipsync) · [Installation and usage](https://github.com/Jeon1691/clipsync/blob/76c63f9eeb376edb7259b9c9962c6eeb1a78c858/README.md) · [Releases](https://github.com/Jeon1691/clipsync/releases) · [Contributing](https://github.com/Jeon1691/clipsync/blob/76c63f9eeb376edb7259b9c9962c6eeb1a78c858/CONTRIBUTING.md) · [Private vulnerability reporting](https://github.com/Jeon1691/clipsync/blob/76c63f9eeb376edb7259b9c9962c6eeb1a78c858/SECURITY.md)
